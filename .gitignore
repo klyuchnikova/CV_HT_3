@@ -5,6 +5,10 @@ __pycache__/
 
 # C extensions
 *.so
+*.jpg
+*.zip
+*.png
+data/coco_2017
 
 # Distribution / packaging
 .Python

@@ -1,0 +1,30 @@
+name: coco_detection
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - pandas
+  - matplotlib
+  - pillow
+  - tqdm
+  - pytorch=2.1.0
+  - torchvision=0.16.0
+  - pytorch-cuda=12.1
+  - cudatoolkit=11.8
+  - cudnn=8.9
+  - pip:
+    - pycocotools
+    - opencv-python
+    - albumentations
+    - tensorboard
+    - tensorflow==2.15.0  # Without [and-cuda] extra
+    - diffusers>=0.27.0
+    - transformers>=4.38.0
+    - accelerate>=0.27.0
+    - controlnet-aux>=0.0.7
+    - safetensors
