@@ -12,6 +12,22 @@ data/coco_2017
 *.pth
 *.pt.trace.json
 
+# Ignore large model checkpoints
+checkpoints/
+*.pth
+*.pt
+
+# Ignore large data files and traces
+data/coco-2017-dataset/
+*.trace.json
+*.zip
+*.tar.gz
+
+# Ignore other large or temporary files
+*.log
+__pycache__/
+.ipynb_checkpoints/
+
 # Distribution / packaging
 .Python
 build/
