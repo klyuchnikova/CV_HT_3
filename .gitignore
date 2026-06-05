@@ -9,6 +9,8 @@ __pycache__/
 *.zip
 *.png
 data/coco_2017
+*.pth
+*.pt.trace.json
 
 # Distribution / packaging
 .Python
