@@ -79,6 +79,13 @@ docs/_build/
 .pybuilder/
 target/
 
+# Model checkpoints and training artifacts
+checkpoints/*.pth
+runs/
+profiler_traces/
+data/coco-2017-dataset/runs/
+data/coco-2017-dataset/synthetic_bicycles/
+
 # Jupyter Notebook
 .ipynb_checkpoints
 
