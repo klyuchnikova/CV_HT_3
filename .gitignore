@@ -8,6 +8,7 @@ __pycache__/
 *.jpg
 *.zip
 *.png
+!docs/images/**
 data/coco_2017
 *.pth
 *.pt.trace.json
