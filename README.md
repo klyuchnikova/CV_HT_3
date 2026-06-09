@@ -4,6 +4,8 @@ Two-part project: fine-tune **DETR** on a small COCO subset (Stage 1), then gene
 
 Main code lives in [`src/coco-detection.ipynb`](src/coco-detection.ipynb). DETR training was also run on Kaggle — see [`coco-detection-kaggle.ipynb`](coco-detection-kaggle.ipynb).
 
+Also I got data uploaded with checkpoints, traces and runs inside this google drive dir: https://drive.google.com/drive/folders/1m1koJmo-VBpvXt8w0LS8xNvRmOCg13hw?usp=sharing
+
 ---
 
 ## Quick start
@@ -32,9 +34,7 @@ python generate_synthetic_bicycles.py --num-images 100
 
 ### Why bother with a subset?
 
-Full COCO is huge and DETR is slow. I wanted something that trains in a reasonable time on a GPU, but still covers the homework requirement of **at least 10 classes**.
-
-So I picked **10 transport-related classes** from COCO:
+Full COCO is huge and DETR is slow. I wanted something that is about vehnicles so I picked **10 transport-related classes** from COCO:
 
 `person`, `bicycle`, `car`, `motorcycle`, `airplane`, `bus`, `train`, `truck`, `boat`, `traffic light`
 
@@ -45,10 +45,10 @@ Then I **balanced** the split: cap how many images each class can contribute, an
 The logic is in `create_balanced_annotation_subset()` (see Kaggle notebook, "Sampling subset" section). In short:
 
 1. Start from full `instances_train2017.json` / `instances_val2017.json`.
-2. For each class, sample up to **300 train / 100 val** images (images where that class appears).
-3. For **bicycle**, use a lower cap: **100 train images** (`MAX_RARE_CLASS_TRAIN`).
+2. For each class, sample up to 1k train / 200 val images (images where that class appears).
+3. For bicycle use a lower cap: 500 train images (which fails, but its still just 654).
 4. Drop tiny boxes (`min area = 32×32`).
-5. Write new JSON files — **no image copying**, just new annotation files pointing at original COCO paths.
+5. Write new JSON files, just new annotation files pointing at original COCO paths.
 
 Output files:
 
@@ -57,11 +57,9 @@ Output files:
 | `instances_train_balanced_1k.json` | 9,424 | 29,105 | 1,381 | 654 |
 | `instances_val_balanced_200.json` | 950 | 3,049 | 150 | 80 |
 
-The name "1k" is a bit misleading — an image can contain several classes, so the union is ~9k images. That's normal.
+![COCO](docs/images/coco_subset_sample.png)
 
-![COCO subset sample — green boxes are ground truth](docs/images/coco_subset_sample.png)
-
-![Same idea after resize to 244×244 for DETR](docs/images/coco_resized_sample.png)
+![DETR](docs/images/coco_resized_sample.png)
 
 ### Kaggle
 
